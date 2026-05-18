@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TuffClient 26.1 Items</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#111;color:#eee;font-family:Inter,Arial,sans-serif}
+    .wrap{max-width:980px;margin:24px auto;padding:18px;background:#2f2f2f;border:4px solid #0f0f0f}
+    h1{font-family:'Press Start 2P',monospace;font-size:20px;margin:0 0 12px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    input{padding:10px 12px;border:2px solid #111;background:#1d1d1d;color:#fff;min-width:280px}
+    a{display:inline-block;padding:10px 14px;background:#6cc349;color:#102208;text-decoration:none;border:2px solid #111;font-weight:700}
+    #items{columns:2;list-style:square}
+    li{margin:4px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ALL ITEMS · 26.1</h1>
+    <div class="row">
+      <input id="q" placeholder="Search item id..." />
+      <a href="../index.html">Back to Launcher</a>
+    </div>
+    <p id="count"></p>
+    <ul id="items"></ul>
+  </div>
+  <script src="items-26_1.js"></script>
+  <script>
+    const q = document.getElementById('q');
+    const items = document.getElementById('items');
+    const count = document.getElementById('count');
+    function render() {
+      const term = q.value.toLowerCase();
+      const filtered = ITEM_REGISTRY_26_1.filter(v => v.includes(term));
+      count.textContent = filtered.length + ' items shown';
+      items.innerHTML = filtered.map(v => `<li>${v}</li>`).join('');
+    }
+    q.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
